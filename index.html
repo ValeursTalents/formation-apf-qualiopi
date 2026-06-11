@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journée Portes Ouvertes — APF France Handicap Paris 13e</title>
+  <meta name="description" content="Venez découvrir APF France Handicap lors de notre Journée Portes Ouvertes le 12 juin 2026, boulevard Auguste Blanqui, Paris 13e." />
+
+  <!-- Fira Sans — police officielle APF -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS — charte APF France Handicap
+    ============================================================ */
+    :root {
+      --rouge:      #ED0024;
+      --rouge-dark: #B8001C;
+      --rouge-pale: #FFF0F2;
+      --noir:       #1A1A1A;
+      --gris:       #4A4A4A;
+      --gris-clair: #F5F5F5;
+      --blanc:      #FFFFFF;
+      --border:     #E0E0E0;
+      --font:       'Fira Sans', sans-serif;
+      --radius:     8px;
+      --shadow:     0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font);
+      color: var(--noir);
+      background: var(--blanc);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SKIP LINK — accessibilité
+    ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--rouge);
+      color: var(--blanc);
+      padding: 8px 16px;
+      font-weight: 700;
+      z-index: 9999;
+      text-decoration: none;
+      border-radius: 0 0 var(--radius) 0;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      background: var(--rouge);
+      color: var(--blanc);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-band {
+      background: var(--rouge-dark);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+
+    .header-logo {
+      max-height: 80px;
+      max-width: 260px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .header-logo-fallback {
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      max-width: 700px;
+    }
+
+    header h1 span {
+      display: block;
+      font-size: 0.5em;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .header-meta .pill {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      border-radius: 30px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-cta {
+      margin-top: 8px;
+    }
+
+    .btn-blanc {
+      display: inline-block;
+      background: var(--blanc);
+      color: var(--rouge);
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .btn-blanc:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+    .btn-blanc:focus-visible { outline: 3px solid var(--blanc); outline-offset: 3px; }
+
+    /* ============================================================
+       NAVIGATION INTERNE
+    ============================================================ */
+    nav.internal {
+      background: var(--blanc);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav.internal ul {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 0;
+      padding: 0 16px;
+    }
+    nav.internal ul li a {
+      display: block;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gris);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav.internal ul li a:hover {
+      color: var(--rouge);
+      border-bottom-color: var(--rouge);
+    }
+
+    /* ============================================================
+       SECTIONS COMMUNES
+    ============================================================ */
+    section { padding: 64px 24px; }
+    section:nth-child(even) { background: var(--gris-clair); }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--noir);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 1.2em;
+      background: var(--rouge);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .section-subtitle {
+      color: var(--gris);
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    /* ============================================================
+       SECTION : PRÉSENTATION
+    ============================================================ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .intro-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      padding: 28px;
+      border-left: 4px solid var(--rouge);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--rouge);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .intro-card p { color: var(--gris); font-size: 0.95rem; }
+
+    /* ============================================================
+       SECTION : PROGRAMME — ACCORDÉON
+    ============================================================ */
+    .programme-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    details.module {
+      background: var(--blanc);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    details.module[open] {
+      box-shadow: var(--shadow);
+      border-color: var(--rouge);
+    }
+
+    details.module summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    details.module summary::-webkit-details-marker { display: none; }
+
+    .module-time {
+      background: var(--rouge);
+      color: var(--blanc);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .module-title {
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: var(--noir);
+    }
+
+    .module-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gris-clair);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.2s;
+    }
+    details.module[open] .module-arrow {
+      transform: rotate(180deg);
+      background: var(--rouge-pale);
+    }
+    .module-arrow svg { width: 14px; height: 14px; fill: none; stroke: var(--gris); stroke-width: 2.5; }
+    details.module[open] .module-arrow svg { stroke: var(--rouge); }
+
+    .module-body {
+      padding: 0 20px 20px 20px;
+      border-top: 1px dashed var(--border);
+      margin-top: 0;
+    }
+
+    .module-objectif {
+      display: inline-block;
+      background: var(--rouge-pale);
+      color: var(--rouge-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin: 14px 0 12px;
+    }
+
+    .module-body p {
+      font-size: 0.9rem;
+      color: var(--gris);
+      margin-bottom: 8px;
+    }
+
+    .module-body ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .module-body ul li {
+      font-size: 0.9rem;
+      color: var(--gris);
+      padding: 5px 0 5px 20px;
+      position: relative;
+    }
+    .module-body ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--rouge);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       SECTION : VIDÉO
+    ============================================================ */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 32px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ============================================================
+       SECTION : TÉLÉCHARGEMENTS
+    ============================================================ */
+    .downloads-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--rouge);
+      color: var(--blanc);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 10px rgba(237,0,36,0.3);
+    }
+    .btn-download:hover { background: var(--rouge-dark); transform: translateY(-2px); }
+    .btn-download:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+
+    .btn-download svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: var(--blanc); stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       SECTION : CARTE
+    ============================================================ */
+    .map-wrapper {
+      margin-top: 32px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      display: block;
+    }
+
+    .map-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .map-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .map-info-icon {
+      width: 40px; height: 40px;
+      background: var(--rouge-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .map-info-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--rouge); stroke-width: 2; }
+    .map-info-item h4 { font-size: 0.8rem; text-transform: uppercase; color: var(--rouge); font-weight: 700; margin-bottom: 4px; }
+    .map-info-item p { font-size: 0.9rem; color: var(--gris); }
+
+    /* ============================================================
+       SECTION : CONTACT
+    ============================================================ */
+    .contact-card {
+      background: var(--rouge);
+      color: var(--blanc);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+    }
+    .contact-card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 8px; }
+    .contact-card p { font-size: 0.95rem; opacity: 0.9; }
+    .contact-links { display: flex; flex-direction: column; gap: 10px; }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blanc);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .contact-link:hover { text-decoration: underline; }
+    .contact-link svg { width: 18px; height: 18px; fill: none; stroke: var(--blanc); stroke-width: 2; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--noir);
+      color: rgba(255,255,255,0.7);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    footer a { color: rgba(255,255,255,0.85); text-decoration: underline; }
+    footer a:hover { color: var(--blanc); }
+    footer .footer-logo-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blanc);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 640px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .contact-card { flex-direction: column; }
+      .module-time { min-width: auto; }
+      nav.internal ul li a { padding: 12px 10px; font-size: 0.75rem; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accessibilité : lien d'évitement -->
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header role="banner">
+    <div class="header-band" aria-hidden="true">Événement gratuit et ouvert à tous — Vendredi 12 juin 2026</div>
+    <div class="header-inner">
+      <!-- Logo APF : à placer à la racine du dépôt GitHub sous le nom logo.png -->
+      <img src="logo.png" alt="APF France Handicap" class="header-logo"
+           onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';" />
+      <div id="logo-fallback" class="header-logo-fallback" style="display:none;">
+        APF France Handicap
+      </div>
+
+      <div class="header-badge">📅 Journée Portes Ouvertes</div>
+
+      <h1>
+        <span>APF France Handicap vous ouvre ses portes</span>
+        Rencontrez nos équipes,<br/>découvrez nos accompagnements
+      </h1>
+
+      <div class="header-meta">
+        <span class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Vendredi 12 juin 2026
+        </span>
+        <span class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="11" r="3"/><path d="M12 2a9 9 0 0 0-9 9c0 5 9 13 9 13s9-8 9-13a9 9 0 0 0-9-9z"/>
+          </svg>
+          Paris 13e — Bvd Auguste Blanqui
+        </span>
+        <span class="pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          9h00 – 17h00
+        </span>
+      </div>
+
+      <div class="header-cta">
+        <a href="#programme" class="btn-blanc">Voir le programme complet</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       NAVIGATION INTERNE
+  ============================================================ -->
+  <nav class="internal" aria-label="Navigation de la page">
+    <ul>
+      <li><a href="#presentation">Présentation</a></li>
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#video">Vidéo</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#lieu">Lieu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       CONTENU PRINCIPAL
+  ============================================================ -->
+  <main id="main">
+
+    <!-- SECTION : PRÉSENTATION -->
+    <section id="presentation" aria-labelledby="titre-presentation">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-presentation">Qui sommes-nous ?</h2>
+        <p class="section-subtitle">
+          APF France Handicap est un mouvement de personnes en situation de handicap et de leurs proches,
+          qui défend une société inclusive fondée sur les droits humains.
+        </p>
+
+        <div class="intro-grid">
+          <div class="intro-card">
+            <h3>🤝 Notre mission</h3>
+            <p>
+              Accompagner les personnes en situation de handicap moteur et/ou polyhandicap dans leur parcours
+              de vie : autonomie, insertion, soins, emploi et participation citoyenne.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h3>🎯 Pourquoi cette journée ?</h3>
+            <p>
+              Vous permettre de rencontrer nos équipes, visiter nos espaces, poser vos questions et repartir
+              avec toutes les informations nécessaires à votre projet de vie ou d'accompagnement.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h3>🏠 Public concerné</h3>
+            <p>
+              Personnes en situation de handicap et leurs familles, professionnels de santé, partenaires
+              institutionnels, et toute personne souhaitant mieux connaître nos actions.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h3>♿ Accessibilité</h3>
+            <p>
+              Nos locaux sont entièrement accessibles aux personnes à mobilité réduite. Un référent accessibilité
+              sera présent toute la journée pour répondre à vos besoins spécifiques.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : PROGRAMME -->
+    <section id="programme" aria-labelledby="titre-programme">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-programme">Programme de la journée</h2>
+        <p class="section-subtitle">Vendredi 12 juin 2026 — de 9h00 à 17h00</p>
+
+        <div class="programme-list">
+
+          <!-- Module 1 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">9h00 – 9h30</span>
+              <span class="module-title">Accueil des visiteurs</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : créer une première impression positive</span>
+              <ul>
+                <li>Espace d'accueil clairement identifié avec fléchage</li>
+                <li>Émargement sur place ou QR code d'inscription</li>
+                <li>Café d'accueil offert</li>
+                <li>Remise d'un badge visiteur et du programme de la journée</li>
+                <li>Mur d'expression : <em>"Qu'êtes-vous venu découvrir aujourd'hui ?"</em></li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 2 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">9h30 – 10h00</span>
+              <span class="module-title">Mot d'ouverture</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : donner du sens à la journée</span>
+              <ul>
+                <li>Présentation rapide d'APF France Handicap — mission et valeurs</li>
+                <li>Introduction des équipes présentes</li>
+                <li>Explication du déroulé et des temps forts</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 3 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">10h00 – 11h00</span>
+              <span class="module-title">Visite guidée des locaux</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : faire découvrir concrètement les espaces</span>
+              <ul>
+                <li>Hall d'accueil et espaces communs</li>
+                <li>Salles de formation et espaces de travail adapté</li>
+                <li>Bureaux des équipes et services spécialisés</li>
+                <li>Espaces de vie et zones techniques pédagogiques</li>
+                <li>Aménagements accessibles (fauteuil roulant, déficience sensorielle)</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 4 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">11h00 – 12h00</span>
+              <span class="module-title">Ateliers découverte</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : faire vivre une expérience concrète</span>
+              <p>Ateliers courts de 20 à 30 min, en rotation :</p>
+              <ul>
+                <li>Démonstration d'aides techniques et solutions de compensation</li>
+                <li>Mini-atelier pédagogique autour de l'autonomie</li>
+                <li>Présentation d'outils numériques adaptés</li>
+                <li>Rencontre avec des personnes accompagnées (témoignages)</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 5 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">12h00 – 13h30</span>
+              <span class="module-title">Temps convivial — déjeuner libre</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : favoriser les échanges informels</span>
+              <ul>
+                <li>Buffet simple ou café-rencontre avec l'équipe</li>
+                <li>Espace questions-réponses informel</li>
+                <li>Moment propice pour faire émerger vos vraies questions</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 6 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">13h30 – 14h15</span>
+              <span class="module-title">Présentation des offres et services</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : clarifier nos accompagnements</span>
+              <ul>
+                <li>Grandes familles d'offres et modalités d'accès</li>
+                <li>Public concerné et critères d'éligibilité</li>
+                <li>Financements possibles et dispositifs mobilisables</li>
+                <li>Résultats et indicateurs d'impact</li>
+                <li>Prochaines dates importantes et calendrier</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 7 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">14h15 – 15h15</span>
+              <span class="module-title">Témoignages et retours d'expérience</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : apporter de la preuve et du vécu</span>
+              <p>Interventions de personnes accompagnées, familles ou partenaires :</p>
+              <ul>
+                <li><em>"Pourquoi avez-vous choisi APF France Handicap ?"</em></li>
+                <li><em>"Qu'est-ce que cela vous a apporté concrètement ?"</em></li>
+                <li><em>"Que conseilleriez-vous à quelqu'un dans votre situation ?"</em></li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 8 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">15h15 – 16h15</span>
+              <span class="module-title">Rendez-vous individualisés</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : répondre à vos besoins spécifiques</span>
+              <p>Pôles thématiques avec rendez-vous express de 10 min :</p>
+              <ul>
+                <li>Inscription et admission</li>
+                <li>Financement et aides disponibles</li>
+                <li>Accompagnement pédagogique et projet de vie</li>
+                <li>Handicap et accessibilité (référent dédié)</li>
+                <li>Orientation et parcours professionnels</li>
+                <li>Partenariats institutionnels</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 9 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">16h15 – 16h45</span>
+              <span class="module-title">Synthèse collective et questions-réponses</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : clôturer clairement la journée</span>
+              <ul>
+                <li>Récapitulatif des informations clés de la journée</li>
+                <li>Réponses aux dernières questions</li>
+                <li>Présentation des prochaines étapes et échéances</li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Module 10 -->
+          <details class="module">
+            <summary>
+              <span class="module-time">16h45 – 17h00</span>
+              <span class="module-title">Clôture et recueil des avis</span>
+              <span class="module-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </summary>
+            <div class="module-body">
+              <span class="module-objectif">🎯 Objectif : mesurer la satisfaction et maintenir le lien</span>
+              <ul>
+                <li>Questionnaire de satisfaction court (QR code)</li>
+                <li>Remise d'un document récapitulatif</li>
+                <li>Invitation à prendre rendez-vous personnalisé</li>
+                <li>Lien vers le site et la page d'inscription</li>
+              </ul>
+            </div>
+          </details>
+
+        </div><!-- /programme-list -->
+
+        <p style="margin-top:24px; font-size:0.85rem; color:var(--gris); text-align:center;">
+          ⬇ Programme complet également disponible en téléchargement ci-dessous
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION : VIDÉO -->
+    <section id="video" aria-labelledby="titre-video">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-video">En vidéo</h2>
+        <p class="section-subtitle">Découvrez APF France Handicap en images avant de venir nous rencontrer.</p>
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/jywifkiWbxo"
+            title="Présentation APF France Handicap"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : TÉLÉCHARGEMENTS -->
+    <section id="documents" aria-labelledby="titre-documents">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-documents">Documents à télécharger</h2>
+        <p class="section-subtitle">
+          Préparez votre venue en consultant le programme détaillé de la journée.
+        </p>
+
+        <div class="downloads-grid">
+          <a href="programme.pdf" download class="btn-download" aria-label="Télécharger le programme PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            📄 Programme de la journée
+          </a>
+        </div>
+
+        <p style="margin-top:16px; font-size:0.85rem; color:var(--gris);">
+          D'autres documents pourront être mis à disposition le jour J par nos équipes.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION : LIEU -->
+    <section id="lieu" aria-labelledby="titre-lieu">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-lieu">Lieu & accès</h2>
+        <p class="section-subtitle">APF France Handicap — Boulevard Auguste Blanqui, 75013 Paris</p>
+
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2625.7!2d2.3498!3d48.8295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDQ5JzQ2LjIiTiAywrAyMCc1OS4zIkU!5e0!3m2!1sfr!2sfr!4v1685000000000!5m2!1sfr!2sfr"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carte Google Maps — Boulevard Auguste Blanqui, 75013 Paris"
+            aria-label="Carte interactive de localisation de l'événement">
+          </iframe>
+        </div>
+
+        <div class="map-info">
+          <div class="map-info-item">
+            <div class="map-info-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="3"/><path d="M12 2a9 9 0 0 0-9 9c0 5 9 13 9 13s9-8 9-13a9 9 0 0 0-9-9z"/></svg>
+            </div>
+            <div>
+              <h4>Adresse</h4>
+              <p>Boulevard Auguste Blanqui<br/>75013 Paris</p>
+            </div>
+          </div>
+          <div class="map-info-item">
+            <div class="map-info-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Date</h4>
+              <p>Vendredi 12 juin 2026<br/>9h00 – 17h00</p>
+            </div>
+          </div>
+          <div class="map-info-item">
+            <div class="map-info-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Accès transports</h4>
+              <p>Métro ligne 6 — Corvisart<br/>Bus 57, 67, 83</p>
+            </div>
+          </div>
+          <div class="map-info-item">
+            <div class="map-info-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Entrée libre</h4>
+              <p>Aucune inscription obligatoire<br/>Accessible à tous</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : CONTACT -->
+    <section id="contact" aria-labelledby="titre-contact">
+      <div class="section-inner">
+        <h2 class="section-title" id="titre-contact">Nous contacter</h2>
+        <p class="section-subtitle">Une question avant de venir ? Notre équipe est à votre disposition.</p>
+
+        <div class="contact-card">
+          <div>
+            <h3>Anthony Cotté</h3>
+            <p>Référent de l'événement — APF France Handicap Paris 13e</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:anthony.cotte@apf-asso.fr" class="contact-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              anthony.cotte@apf-asso.fr
+            </a>
+            <a href="tel:+33681254987" class="contact-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.27 2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 14 16l.82-.82a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17.5v-.58z"/></svg>
+              ⚠️ Vérifier le numéro de téléphone
+            </a>
+          </div>
+        </div>
+
+        <p style="margin-top:24px; font-size:0.85rem; color:var(--gris); text-align:center;">
+          ♿ Pour toute demande liée à l'accessibilité ou au handicap, précisez-le lors de votre prise de contact
+          afin que nous puissions adapter notre accueil à vos besoins.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo-text">APF France Handicap</div>
+      <p>
+        Journée Portes Ouvertes — 12 juin 2026 — Boulevard Auguste Blanqui, 75013 Paris
+      </p>
+      <p>
+        Contact : <a href="mailto:anthony.cotte@apf-asso.fr">anthony.cotte@apf-asso.fr</a>
+      </p>
+      <p>
+        <a href="https://www.apf-francehandicap.org/politique-inclusion-handicap" target="_blank" rel="noopener noreferrer">
+          Politique d'inclusion et de gestion du handicap ↗
+        </a>
+        &nbsp;|&nbsp;
+        <a href="https://www.apf-francehandicap.org" target="_blank" rel="noopener noreferrer">
+          Site officiel APF France Handicap ↗
+        </a>
+      </p>
+      <p style="font-size:0.78rem; opacity:0.5; margin-top:8px;">
+        Page réalisée pour APF France Handicap — Accessibilité RGAA prise en compte — 2026
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
